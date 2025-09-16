@@ -1,0 +1,6 @@
+bin
+.env
+local.env
+prod.env
+week_2/config
+week_2/postgres
