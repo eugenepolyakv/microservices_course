@@ -15,7 +15,6 @@ import (
 )
 
 const grpcPort = 50051
-const networkInterface = "172.29.172.1"
 
 type server struct {
 	desc.UnimplementedNoteV1Server
@@ -41,7 +40,7 @@ func (s *server) Get(ctx context.Context, req *desc.GetRequest) (*desc.GetRespon
 }
 
 func main() {
-	lis, err := net.Listen("tcp", fmt.Sprintf("%s:%d", networkInterface, grpcPort))
+	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", grpcPort))
 	if err != nil {
 		log.Fatalf("failed to listen: %v", err)
 	}
